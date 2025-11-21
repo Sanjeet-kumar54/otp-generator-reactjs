@@ -1,0 +1,210 @@
+:root {
+  /* Modern Color Palette */
+  --primary-color: #6366f1; /* Indigo */
+  --primary-hover: #4f46e5;
+  --primary-glow: rgba(99, 102, 241, 0.5);
+  --bg-gradient-start: #0f172a;
+  --bg-gradient-end: #1e293b;
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  
+  /* Easing */
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Global reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: radial-gradient(circle at 50% 0%, #2d3748 0%, #000000 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--text-main);
+  /* Add a subtle mesh/noise pattern if desired */
+  background-attachment: fixed;
+}
+
+/* Main card - Glassmorphism 2.0 */
+.container {
+  width: 100%;
+  max-width: 400px; /* Responsive max-width */
+  padding: 2.5rem;
+  border-radius: 24px;
+  
+  /* The Glass Effect */
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  
+  /* Delicate border for definition */
+  border: 1px solid var(--glass-border);
+  border-top: 1px solid rgba(255, 255, 255, 0.15); /* Top highlight */
+  
+  /* Complex shadow for depth */
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+    
+  text-align: center;
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+.container:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Title */
+#otp-title {
+  font-size: 1.75rem;
+  margin-bottom: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: linear-gradient(to right, #fff, #cbd5e1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* OTP display area */
+#otp-display {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace; /* Monospace for data */
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: 4px; /* Space out numbers for readability */
+  margin: 1.5rem 0;
+  padding: 1.5rem;
+  border-radius: 16px;
+  
+  background: rgba(0, 0, 0, 0.2);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  
+  min-height: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--primary-color);
+  text-shadow: 0 0 20px rgba(99, 102, 241, 0.3); /* Neon text glow */
+  
+  /* Animation for when code changes */
+  animation: fadeIn 0.5s ease;
+}
+
+/* Placeholder text styling */
+#otp-display:empty::before,
+#otp-display:contains("Click") { 
+    /* Note: :contains is not standard CSS, handled via class usually, 
+       but styling non-number text differently is good practice */
+    font-size: 1rem;
+    letter-spacing: normal;
+    color: var(--text-muted);
+    font-family: "Inter", sans-serif;
+    font-weight: 400;
+    text-shadow: none;
+}
+
+/* Timer text */
+#otp-timer {
+  font-size: 0.9rem;
+  margin: 1rem 0 1.5rem 0;
+  color: var(--text-muted);
+  font-weight: 500;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 1.5rem;
+}
+
+/* Add a small indicator dot for the timer */
+#otp-timer:not(:empty)::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: #ef4444;
+  border-radius: 50%;
+  animation: pulse 1s infinite;
+}
+
+/* Button */
+#generate-otp-button {
+  width: 100%;
+  padding: 1rem;
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+  border: none;
+  border-radius: 14px;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Button Hover */
+#generate-otp-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px var(--primary-glow);
+}
+
+/* Button Active (Click) */
+#generate-otp-button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* Button Focus (Accessibility) */
+#generate-otp-button:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 3px;
+}
+
+/* Disabled state */
+#generate-otp-button:disabled {
+  background: #334155;
+  color: #64748b;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse {
+  0% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 480px) {
+  .container {
+    padding: 1.5rem;
+    margin: 1rem;
+    width: calc(100% - 2rem);
+  }
+  
+  #otp-display {
+    font-size: 2rem;
+    letter-spacing: 2px;
+  }
+}
